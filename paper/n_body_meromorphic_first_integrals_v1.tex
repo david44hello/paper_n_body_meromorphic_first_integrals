@@ -1,0 +1,1101 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem,array}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Morales-Ruiz and Simon's (2009) Second N-Body Conjecture Holds for Global Meromorphic Integrals in 2D and 3D},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[The Morales-Ruiz--Simon N-body conjecture]{Morales-Ruiz and Simon's (2009) Second N-Body Conjecture Holds for Global Meromorphic Integrals in 2D and 3D}
+\author{Dave Goel}
+\subjclass[2020]{Primary 70F10; Secondary 37J30, 70H07, 34M35}
+\keywords{N-body problem, meromorphic first integrals, non-integrability, collinear central configurations, monodromy, Kepler ellipses}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25741582}{December 29, 2026, 06:40 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/MJPKJ.MJKNW}{mathpreprints.org/MJPKJ.MJKNW}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Newton's $N$-body problem conserves energy, momentum, angular momentum and the
+uniform motion of the center of mass. Bruns (1887) proved for three bodies that
+every algebraic first integral is an algebraic function of these classical
+ones. Morales-Ruiz and Simon (2009) conjectured that, except for an identifiable
+set of masses of measure zero, every meromorphic first integral that
+commutes with the classical ones depends on them. We prove this in the plane and in space
+for integrals that are single-valued and meromorphic on the whole complex phase
+space with nonzero mutual distances. No commutation is assumed, and every such
+integral is a meromorphic function of the classical ones,
+even if it depends explicitly on time and is given only for times in a small
+complex disc. For three, four or five bodies this holds for all positive masses. For
+every larger number of bodies it holds outside a proper real algebraic set of
+masses, and for given masses it suffices that one collinear central
+configuration has simple nontrivial spectrum. Holomorphic integrals are entire
+functions of the classical ones, and rational integrals are rational functions
+of them. The proof continues the linearized motion around collinear Kepler
+ellipses along loops in complex time. The variation of a period multiplier with
+the eccentricity rules out a residual dependence on the direction of periapsis.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/MJPKJ.MJKNW}{mathpreprints.org/MJPKJ.MJKNW} and \href{https://github.com/david44hello/paper_n_body_meromorphic_first_integrals/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 06:40 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25741582}{doi:10.5281/zenodo.25741582} (latest \href{https://doi.org/10.5281/zenodo.25741581}{25741581}) \textperiodcentered{} \href{https://github.com/david44hello/paper_n_body_meromorphic_first_integrals/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_n_body_meromorphic_first_integrals/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+Newton's equations for $N\ge3$ bodies have the classical first integrals: the
+energy, the angular momentum, the total momentum, and the position of the
+center of mass extrapolated to time zero. These are six functions in the plane
+and ten in space. Are there others? Bruns \cite{B} proved in 1887, for three
+bodies in space, that every first integral that is algebraic in positions,
+momenta and time is an algebraic function of the classical ones. Julliard-Tosel
+\cite{J} extended this to $N\ge3$ bodies in every dimension $1\le d\le N$ (both theorems are stated in
+\cite[Theorems~2.5 and~2.6]{MS}). For meromorphic first integrals,
+Morales-Ruiz and Simon \cite[Conjecture~2, \S5.1]{MS} conjectured in
+2009: except for an identifiable family of mass vectors of measure zero, the
+$d$-dimensional $N$-body problem has no meromorphic first integral that is
+independent of the classical ones and in involution with them.
+
+We prove this in the two physical dimensions, the plane and space, for
+integrals that are single-valued and meromorphic on the whole complex phase
+space. The integral need not be in involution with the classical ones, and it
+may depend explicitly on time. For these integrals
+Theorem~\ref{main} says more than the conjecture asks: every one of them is a meromorphic function of the classical
+ones. For three, four and five bodies no positive masses have to be excluded.
+
+Table~\ref{tab:known} compares Theorem~\ref{main} with earlier results. For
+three bodies the absence of an additional meromorphic integral is already a
+theorem of Morales-Ruiz and Simon, for all positive masses and in every dimension
+$d\ge2$. For $N=3$ Theorem~\ref{main} adds the explicit dependence on time and the
+global description of all integrals. For four or more bodies with arbitrary
+masses, the earlier results on meromorphic or rational integrals in the table
+concern the plane and exclude a \emph{complete} set of commuting integrals. This leaves open the possibility of one extra integral, and
+Theorem~\ref{main} excludes it for the mass lists that it covers.
+
+\begin{table}[t]
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.235\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}@{}}
+\toprule
+Result & Bodies and masses & Integrals considered & Conclusion\\
+\midrule
+Bruns 1887 \cite{B}, Julliard-Tosel 2000 \cite{J} & $N=3$ in space, then all $N\ge3$, $1\le d\le N$ & algebraic & algebraic functions of the classical ones\\
+Tsygvintsev 2006 \cite{T}, with his earlier papers & $N=3$ in the plane, all masses but three special relations & meromorphic near a parabolic Lagrangian orbit & no further independent integral\\
+Morales-Ruiz and Simon 2009 \cite[Theorem~3.1]{MS} & $N=3$, all masses, all $d\ge2$ & meromorphic & no further independent integral\\
+Morales-Ruiz and Simon 2009 \cite[Theorem~3.2]{MS} & $N=4,5,6$ in the plane, equal masses & meromorphic & at most one ($N=4$) or three ($N=5,6$) further independent ones\\
+Combot 2015 \cite[Theorem~4]{C} & all $N\ge3$ in the plane, all masses & meromorphic & no complete commuting set\\
+Maciejewski, Przybylska and Combot 2025 \cite[Theorem~1.1]{MPC} & all $N\ge3$ in the plane, all masses & rational, on each fixed level $(H,L)\ne(0,0)$ & no complete commuting set\\
+\midrule
+\textbf{Theorem~\ref{main}} & \textbf{plane and space, all masses for $N=3,4,5$, almost all for $N\ge6$} & \textbf{meromorphic on the whole phase space, also time-dependent} & \textbf{every integral is a function of the classical ones}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{First integrals of Newton's $N$-body problem with positive masses.}
+\label{tab:known}
+\end{table}
+
+\subsection{The phase space}\label{sec:phase}
+Let $m_1,\ldots,m_N>0$ be the masses, and let $q_i,v_i\in\mathbb C^d$ be the
+positions and velocities.
+Use the center-of-mass frame, with zero total momentum. For $d=2,3$ set
+\[
+ H=\frac12\sum_i m_i v_i\cdot v_i-\sum_{i<j}\frac{m_i m_j}{r_{ij}},
+ \qquad L=\sum_i m_i q_i\wedge v_i,\qquad
+ r_{ij}^2=(q_i-q_j)\cdot(q_i-q_j).
+\]
+The dot product is bilinear. We use the complex manifold given by these distance
+equations, $r_{ij}\ne0$, and $\sum m_i q_i=\sum m_i v_i=0$. Thus the mutual
+distances $r_{ij}$ are coordinates of a point, and both signs of each square
+root occur. The symplectic form
+is the restriction of $\sum_i m_i\,dq_i\wedge dv_i$, summing over spatial
+components as well. This cover of the collision-divisor complement is connected.
+Indeed, near a generic smooth point of one distance divisor a small loop
+changes just the corresponding sign. This works also in the plane, using
+one of the two linear components of the divisor. Translation to center of
+mass does not affect the differences. The base is connected and these loops
+act transitively on the signs.
+
+Write $\mathcal X$ for this centered manifold, and $L_{ab}$, $a<b$, for the
+components of $L$. In the \emph{full frame} we drop the two conditions
+$\sum m_i q_i=\sum m_i v_i=0$, and the same formulas give the full energy and
+angular momentum. The Poisson bracket is normalized so that a function $F$ of
+positions and velocities changes along the motion by $\dot F=\{F,H\}$. All functions in the theorem
+are single-valued. Time $\tau$ can range over any nonempty connected open
+set $D\subset\mathbb C$, for example an arbitrarily small disc.
+
+\subsection{The condition on the masses}
+Fix an order of the bodies on a line. There are unique numbers
+$x_1<\cdots<x_N$ with
+\[
+ \sum_{j\ne i}m_j\frac{x_i-x_j}{|x_i-x_j|^3}=x_i\qquad(1\le i\le N).
+\]
+They form the collinear central configuration with this order, normalized in
+size. The linear map
+\[
+ (Au)_i=\sum_{j\ne i}m_j\frac{u_i-u_j}{|x_i-x_j|^3}
+\]
+has the eigenvalue $0$ on the constant vectors and the eigenvalue $1$ on
+$x=(x_1,\ldots,x_N)$. The other $N-2$ eigenvalues are real, and we call them the
+\emph{nontrivial collinear spectrum} of this order. It is \emph{simple} if these
+$N-2$ numbers are pairwise distinct. The order may be chosen to suit the masses.
+
+\subsection{The result}
+\begin{theorem}\label{main}
+Let $N\ge3$ and $d=2$ or $3$. Suppose some ordering of the positive
+masses has simple nontrivial collinear spectrum. This holds for all masses when
+$3\le N\le5$ and outside a proper real algebraic subset of $\mathbb R^N$ for
+every $N$.
+
+Every meromorphic function $F$ on $D\times\mathcal X$ satisfying
+$\partial_\tau F+\{F,H\}=0$ is the pullback by $(H,L)$ of a meromorphic
+function on $\mathbb C^{1+\binom d2}$. For holomorphic integrals the
+function can be taken entire, and for integrals that are rational in time,
+positions, velocities and mutual distances it can be taken rational.
+
+In the full frame the same conclusions hold with the full energy and
+angular momentum and two further vector integrals, the total momentum
+$\mathcal P=\sum_i m_i v_i$ and the center of mass extrapolated to time zero,
+$\mathcal C=(\sum_i m_i q_i-\tau\mathcal P)/\sum_i m_i$.
+\end{theorem}
+
+The equation $\partial_\tau F+\{F,H\}=0$ says that $F$ is constant along the
+motion. In space the integrals in the last paragraph are the ten classical ones.
+In the centered problem
+even an explicitly time-dependent candidate must be independent of time.
+The masses are fixed before choosing $F$. We impose no Poisson commutation
+with the angular momenta and no regularity in the masses.
+
+\paragraph{Scope.} The function $F$ has to be single-valued and meromorphic on
+all of $D\times\mathcal X$. The theorem does not cover integrals that are
+defined only on the real phase space, only near one orbit, or only on a small
+open set of positions and velocities. Conjecture~2 of \cite{MS} does not
+name a domain, and we settle it for global single-valued integrals. We make no claim for
+dimensions larger than three. The only mass lists left open by our criterion are
+those with $N\ge6$ for which the nontrivial collinear spectrum of every ordering has a repeated
+eigenvalue. We do not know whether there are any.
+
+\subsection{The idea of the proof, and what we take from earlier work}
+We use the variational approach to additional integrals,
+but allow the collinear configuration to travel on a family of Kepler
+ellipses. This serves two purposes. The period map separates two transverse
+directions indistinguishable in radial motion. Its variation also detects
+the direction of periapsis, which survives the first normal equation.
+We give the normal rank argument in full. We first
+separate two-dimensional monodromy representations using the circular and
+radial limits (Sections~\ref{kepler}--\ref{sec:simple}). Section~\ref{masses}
+treats the masses. We then keep enough complex loops with zero time increment
+to test integrals on a small time disc (Section~\ref{sec:time}). Finally two
+local time periods and connected fibers give the global classification
+(Sections~\ref{sec:time} and~\ref{sec:descent}).
+
+Motions of this kind, on which a collinear configuration keeps its shape, are
+also the particular solutions in \cite{MPC}. Along them the linearized planar
+equations split into blocks of size four by Zhou and Long
+\cite[Theorem~1.2]{ZL}. Each block splits further into two systems of size two:
+see Maciejewski, Przybylska and Combot \cite[\S5.1, equations (5.3)--(5.8)]{MPC},
+who credit Tschauner \cite{Ts1,Ts2}, and Wang and Zhou
+\cite[Proposition~3.1 and equation (3.17)]{WZ}. We claim no priority for these
+splittings. We derive the second one in a tensor form, which lets us follow the
+invariant planes from circular to radial motion. Short excursions in complex
+time, and the step from differential dependence to global functions through
+connected velocity quadrics, occur in Ercan's classification for the planar
+$n$-pendulum \cite[Theorem~A and Corollary~1.1]{E}. All arguments that we need
+from mechanics are proved here.
+
+\section{A Kepler family and its normal equations}\label{kepler}
+
+Fix the order of the bodies. Minimize
+\[
+ \tfrac12\sum m_i x_i^2+\sum_{i<j}m_i m_j/(x_j-x_i)
+ \quad (x_1<\cdots<x_N).
+\]
+Coercivity, divergence at the boundary and positive definite Hessian give
+a unique minimizer depending real analytically on the masses. Put
+\[
+ (Au)_i=\sum_{j\ne i}m_j\frac{u_i-u_j}{|x_i-x_j|^3},
+ \qquad K=\sum m_i x_i^2.
+\]
+Then $Ax=x$, $\sum m_i x_i=0$, and $A$ is self-adjoint for the mass
+inner product. In the orthogonal complement of the constants and $x$
+denote its eigenvalues by $\lambda_1,\ldots,\lambda_{N-2}$.
+
+The simplicity condition of Theorem~\ref{main} is that these $N-2$ numbers be pairwise
+distinct. We fix such an order until Section~\ref{masses}, where we
+prove the assertions about the masses.
+
+In fact $\lambda_j>1$. Here is a proof. On differences
+$u_{i+1}-u_i$ the induced matrix has strictly negative off-diagonal entries.
+For a step $u_j={\bf1}_{j>k}$, the values $(Au)_i$ to the left of the cut are
+negative with strictly increasing magnitude towards the cut. To the right
+they are positive and strictly decreasing away from it. Thus subtracting
+the induced matrix from a large scalar matrix gives a strictly positive
+matrix, with the positive differences of $x$ as eigenvector.
+Perron--Frobenius gives the assertion.
+
+Write $q_i=x_i Q,\ v_i=x_i V$. On the sheet continued from positive distances
+these motions satisfy
+\[
+ \dot Q=V,\quad \dot V=-Q/R^3,\quad R^2=Q\cdot Q,\quad
+ H=Kh,\quad h=\tfrac12 V\cdot V-1/R,\quad |L|=Kc,
+\]
+where $c$ is the positive specific angular momentum on a real ellipse.
+Indeed $\sum_{i<j}m_i m_j/|x_i-x_j|=K$ by $Ax=x$.
+We work near real ellipses with $h<0$ and $0<c<1/\sqrt{-2h}$, using
+local complex branches for norms. In an oriented orthonormal frame of the
+orbital plane, the true anomaly $f$ from periapsis satisfies
+\[
+ n=Q/R=(\cos f,\sin f),\qquad
+ e=\sqrt{1+2hc^2},\qquad R=c^2/(1+e\cos f),\qquad
+ \dot f=c/R^2 .
+\]
+The orthogonal mass coordinates along the $N-2$ other eigenvectors
+(given unit mass norm) supply normal position and velocity variables $y$.
+We keep these variables in a fixed inertial frame when taking derivatives
+on a section. Adapted frames are used to study the linear system at a
+given basepoint.
+Differentiating the force gives, for each mode $\lambda$,
+\begin{equation}\label{inertial}
+ \ddot u=\frac{\lambda}{R^3}(3nn^t-I)u.
+\end{equation}
+The tangent Kepler block and normal modes decouple to first order.
+The component perpendicular to the plane in space is called vertical.
+
+Take the section $Q\cdot V=0$ at apoapsis, at fixed $H$.
+Here $Q,V$ are the coefficients along $x$ even away from $y=0$.
+They are legitimate coordinates since we have removed translations.
+The radial velocity vanishes and the energy solves for $R$, since
+the ellipse is noncircular and $d(c^2/(2R^2)-1/R)/dR\ne0$ there.
+With $n_0=Q/R$ and $\varpi=KR V$ on the section, the Kepler part of the
+canonical one-form is $\varpi\cdot dn_0$. Thus the section has exact product
+symplectic coordinates $(b,y)$, where $b=(n_0,\varpi)\in T^*S^{d-1}$ in
+local charts. In particular $|\varpi|=Kc$ on the Kepler family. These
+expressions on complex neighborhoods are understood by continuation.
+
+Every closed path of the complex Kepler solution through this basepoint
+avoiding its singularities gives a symplectic return germ
+\begin{equation}\label{germ}
+ g(b,y)=(b+O(y^2),\ M(b)y+O(y^2)).
+\end{equation}
+We use paths continuing as closed paths on the neighboring Kepler curves.
+One can compose local transports between transverse sections along the
+compact path, ending on the original section. On a fixed energy level
+transport preserves the restricted symplectic form because its kernel is
+the flow line. The derivative in the normal directions is the continuation
+matrix of \eqref{inertial}, by the splitting and the section condition.
+In particular it preserves the separate planar and vertical blocks in an
+adapted frame.
+
+\section{The two loops and the period}\label{sec:loops}
+
+At fixed $h$ use $s=2\tan((\pi-f)/2)/c$, where $\pi$ is
+the circular constant. Set $B=1+c^2s^2/4$. Then
+\[
+ R=\frac{B}{-2h/(1+e)+(1+e)s^2/4},\qquad
+ \dot s=-B/R^2,\qquad n=((c^2s^2/4-1)/B,cs/B).
+\]
+Through these rational parametrizations, with $V=\dot Q$, closed paths in $s$ that
+avoid the poles and zeros of $R$ lift to closed paths on
+the distance cover, since $r_{ij}=|x_i-x_j|R$. Use two simple positively oriented generating
+loops based at $s=0$ around the two finite poles of $R$, with stems that are
+disjoint apart from the basepoint. They avoid the zeros of
+$B$ and are chosen in a bounded region for small $c$. Denote the corresponding
+normal matrices by $U_+,U_-$. They are analytic through $c=0$, since the
+equations along these fixed contours are, and are unipotent. Indeed, with
+prime now denoting $d/ds$, the coefficient of $u'$ after dividing by
+$\dot s^2$ is $B'/B-2R'/R$, of residue $2$ at each pole. The coefficient of
+$u$ has at most a simple pole there by \eqref{inertial}. The regular singular
+exponents are $0,-1$. Equivalently the system in $(u,(s-s_*)u')$ has a
+simple pole with residue eigenvalues $0,-1$, giving all monodromy
+eigenvalues one. Indeed on shrinking circles the transport tends to the
+exponential of $2\pi i$ times the residue, by rescaling the path in the
+simple-pole system. Its characteristic polynomial is unchanged by shrinking,
+since radial transport conjugates the monodromies.
+
+The third path, for $0<c<1/\sqrt{-2h}$, is one real period, with normal
+matrix $T$. This path also closes on the cover.
+
+\subsection{The radial limit}
+At $c=0$, put $D=s^2-2h$ and $X=Du$ in each scalar direction. The equations
+become
+\[
+ X''=\frac{\alpha}{D}X,\qquad
+ \alpha=2+4\lambda\quad\text{or}\quad 2-2\lambda
+\]
+in the radial or transverse direction respectively. There are two identical
+transverse copies in space.
+The exponents of growth at infinity are
+$(1\pm\sqrt{1+4\alpha})/2$ by the indicial equation $j(j-1)=\alpha$.
+The system in $(X,sX')$ has a simple pole at infinity, so the trace
+of the product of the two finite monodromies is
+$-2\cos(\pi\sqrt{1+4\alpha})$, also when the roots differ by an integer.
+Indeed the product is conjugate to the inverse of the monodromy at infinity
+and has determinant one.
+
+\subsection{The circular limit}
+Substitute $u=R\,\mathrm{Rot}(f)w$ in the orbital plane and $u=Rw$ vertically,
+now differentiating $w$ with respect to $f$. Since $R^2\dot f=c$ and
+$\ddot R-R\dot f^2=-R^{-2}$, we obtain
+\begin{align}
+ w''+2Jw'&=\frac{D_\lambda}{1+e\cos f}\,w,\qquad
+ D_\lambda=\operatorname{diag}(1+2\lambda,1-\lambda),
+ \quad J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\label{plane}\\
+ w''+w&=\frac{1-\lambda}{1+e\cos f}\,w\qquad\text{vertically}.\label{vert}
+\end{align}
+The changes are periodic, so they preserve the period spectra. At $e=0$
+the planar characteristic polynomial is
+\[
+ z^4+(2-\lambda)z^2+(1+2\lambda)(1-\lambda),
+\]
+with roots $\pm\sigma,\pm i\omega$, where
+\[
+ \sigma^2=(\lambda-2+\sqrt{9\lambda^2-8\lambda})/2,\qquad
+ \omega^2=(2-\lambda+\sqrt{9\lambda^2-8\lambda})/2.
+\]
+The vertical roots are $\pm i\sqrt{\lambda}$.
+
+\section{Variation of a real period multiplier}\label{sec:multiplier}
+
+We need a nonconstant spectral invariant along the elliptic family.
+In fact every planar block has a growing real exponent whose quadratic
+coefficient at the circle is strictly positive.
+Write $a=1+2\lambda$, $b_*=1-\lambda$, $D_\lambda=\mathrm{diag}(a,b_*)$,
+\[
+ M(z)=z^2I+2zJ-D_\lambda,\quad p(z)=\det M(z),\quad
+ d_*=\sqrt{9\lambda^2-8\lambda},
+\]
+\[
+ S=\sigma^2,\quad
+ A_0=S-b_*,\quad B_0=a-S,\quad k=2\sigma/A_0.
+\]
+In the calculation below abbreviate $d_*$ by $d$ and $b_*$ by $b$.
+We have $A_0 B_0=4S$, $k^2=B_0/A_0$, and right and left null
+vectors $v=(1,-k)^t,\ w=(1,k)^t$ for $M(\sigma)$.
+
+The circular multiplier $\exp(2\pi\sigma)$ is simple, so it and the
+corresponding eigenvector vary analytically. The exponent is even in $e$
+because changing the sign of $e$ shifts the coefficients by half a period.
+Substitute
+\[
+ \exp((\sigma+\kappa e^2+O(e^4))f)
+ (v+e y_1(f)+e^2 y_2(f)+\cdots)
+\]
+in \eqref{plane}, with periodic coefficients obtained by removing the
+exponential from the Floquet solution. The first Fourier vectors at
+frequencies $\pm1$ in $y_1$ are $-M(\sigma\pm i)^{-1}D_\lambda v/2$.
+Taking the constant Fourier coefficient at second order and multiplying
+by $w^t$ gives, for $z=\sigma+i$,
+\[
+ 2\kappa w^t M'(\sigma)v
+ =w^t(D_\lambda+D_\lambda\operatorname{Re}(M(z)^{-1})D_\lambda)v.
+\]
+Indeed the forcing terms from the reciprocal in \eqref{plane} are
+$D_\lambda(v\cos^2 f-y_1\cos f)$. For details of the simplification,
+$A_0 w^t M'(\sigma)v=2\sigma d$, $A_0 w^t D_\lambda v=S(d+4)$,
+$ab=S(S-d)$, and the two-by-two inverse gives
+\[
+ \frac{A_0}{S}w^t(D_\lambda+D_\lambda M(z)^{-1}D_\lambda)v
+ =\frac{(d+4)(z^4+4z^2)-(S-d)((d-4)z^2+8\sigma z)}{p(z)}.
+\]
+Multiplying the numerator by $\overline{p(z)}=1-4S-d-2i\sigma(d-2)$
+and taking real parts yields
+\[
+ \kappa=\frac{\sigma}{4d|p(z)|^2}
+ \left((12d-16)S^2+(3d^3+2d^2+27d-28)S+(d-1)(d^2-d+12)\right).
+\]
+Here $d>\lambda>1$ and $0<S<d-1$. The coefficient of $S^2$ is at
+least $-4$, while that of $S$ is at least $4d$ by subtracting $4d$
+and differentiating in $d$ from $1$. This proves positivity.
+
+It follows that at least one coefficient of the characteristic polynomial
+of the whole normal period $T$ varies with $e$. Otherwise the above analytic
+multiplier would take values in a fixed finite set. At fixed $h<0$ the
+coefficient is an analytic function of $c$ throughout $0<c<1/\sqrt{-2h}$.
+It therefore has nonzero derivative except at isolated points of that
+interval. This argument does not require continuing a simple multiplier
+through any crossing.
+
+\section{Separating the normal modes}\label{sec:simple}
+
+We identify the same invariant planes at the two ends of the eccentricity
+interval. We will distinguish them by tracing different loops at those ends.
+
+\subsection{Four punctures}
+Put $t=\exp(if)$ and $q=1+e\cos f$, with $0<e<1$. Kepler positions,
+velocities and distances are rational in $t$ along the reference orbit.
+The paths we use are based at $t=-1$ and avoid zero, infinity and the
+two zeros of $q$. They lift to the distance cover as in Section~\ref{sec:loops}.
+Indeed $R=c^2/q$, $\cos f=(t+t^{-1})/2$ and
+$\sin f=(t-t^{-1})/(2i)$. The change between inertial data and
+$(w,w')$ in \eqref{plane}--\eqref{vert} is invertible along these paths.
+A prime here denotes $d/df$.
+
+Take four positive puncture loops generating the fundamental group with
+product one. All their normal monodromies are unipotent. In first-order
+coordinates $(w,w')$, the matrix for $d/dt$ is the matrix for $d/df$
+divided by $it$. The two simple zeros of $q$ give strictly block lower
+triangular residues. At zero and infinity the residues are, up to sign,
+the constant matrix obtained by setting $1/q=0$, divided by $i$.
+Their eigenvalues are $0,0,2,-2$ in \eqref{plane} and $1,-1$ in
+\eqref{vert}. This proves unipotence by the simple-pole argument above.
+
+No planar or vertical block has a nonzero vector fixed by all four
+monodromies. Such a vector would give a single-valued solution on the
+punctured sphere. At each puncture the simple-pole bound gives at most
+polynomial growth by radial integration of the $O(1/|z|)$ coefficient
+bound in a local coordinate $z$ at the puncture. Thus the solution
+is meromorphic there, and its leading Laurent order is an eigenvalue of the
+residue by substitution. At the two zeros of $q$ the only residue eigenvalue
+is zero, so $w$ is holomorphic there. Consequently $w$ is a Laurent polynomial
+$\sum_j t^j w_j$, with $|j|\le2$ in the plane and $|j|\le1$ vertically.
+In the plane put $P_j=-j^2I+2ijJ$. Multiplication of \eqref{plane} by
+$q$ yields
+\[
+ (P_j-D_\lambda)w_j+\tfrac e2(P_{j-1}w_{j-1}+P_{j+1}w_{j+1})=0.
+\]
+The equations at $\pm3$ give $P_{\pm2}w_{\pm2}=0$. Since $P_0=0$ and
+$P_{\pm1}-D_\lambda$ are invertible (the circular frequency $\omega$
+exceeds one), $w_{\pm1}=0$. The other coefficients vanish by invertibility
+of $D_\lambda$. Vertically the same recurrence with $P_j=1-j^2$ and
+$D=1-\lambda$ first gives $\lambda w_0=0$, then $w_{\pm1}=0$.
+
+\subsection{Tracking the two planar summands}
+For the reduction to Euler blocks compare
+Zhou and Long \cite[Theorem~1.2]{ZL}.
+The splitting of each planar block is that of Maciejewski, Przybylska
+and Combot \cite[\S5.1, equations (5.3)--(5.8)]{MPC}, who credit
+Tschauner's construction \cite{Ts1,Ts2} for the elliptic restricted problem.
+Their parameter $\delta$ is $\lambda-1$ here. See also
+Wang and Zhou \cite[Proposition~3.1 and equation (3.17)]{WZ}. We give a tensor form of this splitting so that
+the invariant planes extend through the apparent singularities of graph
+coordinates and their limits can be read in the inertial frame.
+
+In this subsection put $K_0=\operatorname{diag}(1,-1)$, $S_0=JK_0$,
+$\alpha=1+\lambda/2$, $\beta=3\lambda/2$, so that
+$D_\lambda=\alpha I+\beta K_0$. Define
+\[
+ \rho=(3\lambda+1)^{-1},\quad E=e\cos f,\quad
+ a=(1+E)(1+\rho E),\qquad
+ x_*=\tfrac34\lambda+\lambda\rho E-\tfrac12\rho e^2\cos(2f),
+\]
+\[
+ b=a''/2+2a-\alpha(1+\rho E),\qquad
+ B=-aI+\tfrac12 a'J+x_* K_0+\tfrac12 x_*' S_0.
+\]
+For the matrix $M$ of \eqref{plane} on $(w,w')$, the alternating tensor
+$Y$ given below satisfies $Y'=MY+YM^t$.
+\[
+ M=\begin{pmatrix}0&I\\D_\lambda/q&-2J\end{pmatrix},
+ \qquad Y=\begin{pmatrix}aJ&B\\-B^t&bJ\end{pmatrix}.
+\]
+Indeed the upper left block uses $B-B^t=a'J$, the upper right uses
+$x_*''+4x_*=2\beta(1+\rho E)$ and the definition of $b$, and the lower
+right uses $q b'=\alpha a'-\beta x_*'$. The last identity follows from
+$b=2-\alpha+\rho e^2+(4\lambda+2)\rho E$.
+
+The canonical state is $(w,p)$ with $p=w'+Jw$. Its equations are
+$w'=p-Jw$ and $p'=(D_\lambda/q-I)w-Jp$, so the standard symplectic
+form $\Omega=\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)$
+is preserved. Transform $Y$ by the same linear coordinate change on both
+indices and multiply on the right by $-\Omega$. The resulting endomorphism
+is transported by conjugation. It is single-valued in $t$, so its value
+at apoapsis commutes with all four monodromies. There it is
+\[
+ C=\begin{pmatrix}x_*K_0&-aJ\\(b-a)J&x_*K_0\end{pmatrix}.
+\]
+It is traceless and self-adjoint for $\Omega$. At $f=\pi$,
+$b-a=-\lambda/2-\lambda\rho e$ and substitution gives
+\[
+ C^2=(x_*^2+a(b-a))I
+   =\left(\frac{9\lambda^2-8\lambda}{16}
+       +\frac{\rho^2}{4}\big(\lambda(\lambda+3)e^2+e^4\big)\right)I .
+\]
+The scalar is $\Delta^2/(16(3\lambda+1)^2)$ in \cite[(5.5)]{MPC}.
+At apoapsis the eigenspace of eigenvalue $r$ is the graph
+$p=(-x_* S_0+rJ)w/a$. The two real eigenvalues are distinct and
+opposite, so the positive and negative eigenplanes, denoted by
+$H_\lambda$ and $E_\lambda$, are analytic in $0\le e<1$ and symplectically
+orthogonal. Each is symplectic, and the monodromies restrict to determinant
+one on each.
+
+At $e=0$ the growing real multiplier belongs to $H_\lambda$.
+Indeed, for $v=(1,-k)^t$ as in the real exponent calculation, the first
+component of $C(v,\sigma v+Jv)$ is
+$3\lambda/4+1-\sigma k=\sqrt{9\lambda^2-8\lambda}/4$.
+The multiplier is simple and $C$ commutes with the period, so this
+determines the sign. Its reciprocal lies on the same plane, leaving
+the oscillatory pair on $E_\lambda$.
+
+At the opposite endpoint let $c\to0$ at fixed $h<0$. In inertial data
+at apoapsis the change of variables is, up to a common half-turn,
+$\operatorname{diag}(RI,(c/R)I)$ since $\dot R=0$.
+Conjugating $C$ by this matrix sends both off-diagonal terms to zero:
+$R$ tends to a finite positive number, $b-a$ is bounded and
+$a=O(1-e)=O(c^2)$. The limiting value of $x_*$ is
+$3\lambda/4-(2\lambda+1)/(2(3\lambda+1))>0$. Thus $H_\lambda$
+tends to the radial plane and $E_\lambda$ to the transverse plane
+in the radial-motion calculation.
+
+\subsection{Distinguishing the monodromy representations}
+Let $\mathfrak g_*$ be the Lie algebra generated by the logarithms
+of the four unipotent monodromies. It projects onto $\mathfrak{sl}_2$
+in each of $H_\lambda,E_\lambda$ and, in space, the vertical plane
+$V_\lambda$. Indeed, otherwise the nonzero projected nilpotents have
+a common kernel line, since two different kernel lines give generators
+of $\mathfrak{sl}_2$ in a basis of these lines. There would then be
+a common fixed vector, which the Laurent polynomial test excludes.
+A subalgebra
+projecting onto every simple factor in a sum of copies of $\mathfrak{sl}_2$
+is the full sum unless a pair of projections is related by an automorphism.
+Indeed, add factors inductively. The kernel of projection onto the preceding
+factors is an ideal in the last one, hence is either full or zero. In the
+latter case a surjection from the preceding sum to the last simple factor
+factors through one summand. Every automorphism of $\mathfrak{sl}_2(\mathbb C)$
+is inner. Thus
+two linked factors would have conjugate monodromies for all loops,
+by exponentiating their corresponding logarithms. We separate them by traces.
+
+First, at $e=0$ the real period trace on $H_\lambda$ is
+$2\cosh(2\pi\sigma)$, strictly increasing in $\lambda$ and larger than two.
+All other types have traces in $[-2,2]$ there. Second, on $E_\lambda$
+and $V_\lambda$, the product of the two loops about the finite poles of
+$R$ in the $s$ coordinate has limiting trace
+\[
+ -2\cos\big(\pi\sqrt{9-8\lambda}\big)\qquad(c\to0).
+\]
+Indeed the contours stay bounded in $s$, and the inertial projections
+have the limits just established. This trace formula uses only the
+exponents at infinity of the radial-limit equation. It holds also at
+resonance. It is strictly decreasing for $\lambda>1$, by the cosine on
+$[0,\pi]$ and then the hyperbolic cosine. Thus distinct eigenvalues of
+$A$ are separated for small $c>0$ on these factors.
+
+It remains to distinguish $E_\lambda$ and $V_\lambda$ at the same
+$\lambda$. Their circular frequencies are $\omega$ and $\nu=\sqrt\lambda$.
+Since
+\[
+ 0<\omega^2-\lambda=\frac{2(\lambda-1)}
+ {\sqrt{9\lambda^2-8\lambda}+3\lambda-2}<\tfrac12,
+\]
+we have $0<\omega-\nu<1/4$. Equal circular traces therefore require
+$\omega+\nu\in\mathbb Z$, with sum at least three. In that case neither
+frequency is a half-integer, so each multiplier is simple within its plane.
+We show that both frequencies increase at order $e^2$.
+
+Write the exponents as $i(\nu+\kappa_V e^2+\cdots)$ and
+$i(\omega+\kappa_E e^2+\cdots)$. For the vertical equation the two
+first Fourier shifts have denominators $\lambda-(\nu\pm1)^2
+=-1\mp2\nu$. Their reciprocal sum is $2/(4\lambda-1)$.
+Consequently
+\[
+ -4\nu\kappa_V=(1-\lambda)+\frac{(1-\lambda)^2}{4\lambda-1},
+ \qquad \kappa_V=\frac{3\nu(\lambda-1)}{4(4\lambda-1)}>0.
+\]
+For the planar calculation let $d=\sqrt{9\lambda^2-8\lambda}$ and
+$u=\omega^2$. Use the polynomial $p$ and matrix $M$ of the real
+exponent calculation. For either simple exponent $\zeta$ the constant
+term calculation uses the average
+\[
+ \tfrac12\big(M(\zeta+i)^{-1}+M(\zeta-i)^{-1}\big)
+\]
+in place of the real part there. In particular the same rational identity
+holds with $\sigma$ replaced by $i\omega$, $S$ by $-u$, $d$ by $-d$
+and $|p(\sigma+i)|^2$ by $p(i\omega+i)p(i\omega-i)$.
+To see this algebraically, the two identities used for the root are
+$p(\zeta)=0$ and $2\zeta^2+2-\lambda=\pm d$. When the two shifted
+fractions are added over a common denominator, their numerator is the
+even part in the shift $i$ of the first numerator times $p(\zeta-i)$.
+The exponent $\zeta$ is held fixed in this operation. After division by
+$i$ the result is
+\[
+ \kappa_E=\frac{\omega\,B_d(u)}{-4d\,p(i\omega+i)p(i\omega-i)},
+\]
+\[
+ B_d(u)=-(12d+16)u^2+(3d^3-2d^2+27d+28)u-(d+1)(d^2+d+12).
+\]
+The product of the two shifted determinants is negative by
+$p(z)=(z^2-\sigma^2)(z^2+\omega^2)$. Here $1<u<(d+1)/2$ and in the
+case at issue $\omega>3/2$, hence $d>7/2$. The concave quadratic
+$B_d$ takes values $2d(d-1)^2$ and
+$(d+1)(d-1)^2(3d-4)/2$ at $1$ and $(d+1)/2$, respectively.
+Both are positive. Thus the sum of the frequencies cannot remain an
+integer near zero eccentricity, and the difference stays nonintegral.
+Explicitly, when $\omega+\nu\in\mathbb Z$ the period trace on $E_\lambda$ minus that on
+$V_\lambda$ is
+\[
+ -4\pi\sin(2\pi\omega)(\kappa_E+\kappa_V)e^2+O(e^3),
+\]
+and its quadratic coefficient is nonzero because $\kappa_E,\kappa_V>0$ and
+$2\omega\notin\mathbb Z$.
+
+The real period traces on these planes are analytic in $0\le e<1$.
+Each pair distinguished using the circle therefore has different traces
+outside a discrete subset of $0<e<1$. Taking $c>0$ small for the
+radial-limit comparisons, and avoiding the finitely many pairs'
+exceptional sets, proves
+\begin{equation}\label{eq:simple-algebra}
+ \mathfrak g_*=\bigoplus_{\text{all the invariant planes}}\mathfrak{sl}_2 .
+\end{equation}
+
+In particular the Lie algebra evaluated on a generic normal vector spans
+the full normal space. Indeed each summand acts on its own standard
+plane and its values at each nonzero vector span that plane.
+A finite selection of Lie words witnesses the rank, so it persists
+on a neighborhood in the base variables.
+
+\section{The mass set}\label{masses}
+
+\subsection{Four and five bodies}
+Write $M_0=\sum_i m_i$. If all nontrivial eigenvalues agree at $\lambda$,
+the spectral resolution of $A$ gives, off the diagonal,
+\[
+ |x_i-x_j|^{-3}=\lambda/M_0+(\lambda-1)x_i x_j/K.
+\]
+For $N\ge4$ this is impossible since row 1 would interpolate the strictly
+convex function $(t-x_1)^{-3}$ by an affine function at $x_2,x_3,x_4$.
+This proves simplicity for four bodies and excludes a triple nontrivial
+eigenvalue for five.
+
+If $N=5$ and $\lambda$ occurs twice, let $\eta$ be the remaining nontrivial
+eigenvalue and $v$ a real unit eigenvector for it in the mass metric.
+The off-diagonal identity becomes
+\[
+ |x_i-x_j|^{-3}=\lambda/M_0+(\lambda-1)x_i x_j/K
+                  +(\lambda-\eta)v_i v_j .
+\]
+Take the second divided difference in $x_j$ on any three nodes strictly
+on the same side of $x_i$. The left side gives a positive number.
+Using nodes $2,3,4$ in rows 1 and 5, nodes $3,4,5$ in rows 1 and 2,
+and nodes $1,2,3$ in rows 4 and 5 shows that $v_1,v_2,v_4,v_5$
+are nonzero with a common sign. Choose them positive. Then $v_3<0$
+by orthogonality to constants. The divided difference of $v$ at
+$2,3,4$ is positive, so row 5 forces $\lambda-\eta>0$.
+Row 5 at $1,2,3$ now gives strictly increasing successive slopes, hence
+$v_1>v_2$ since $v_2>0>v_3$. But
+$(t-x_2)^{-3}-(t-x_1)^{-3}$ has strictly positive second derivative
+for $t>x_2$. The divided difference on $3,4,5$ in row 2 is therefore
+larger than in row 1, giving $v_2>v_1$, a contradiction. The case
+$N=3$ has just one nontrivial eigenvalue.
+
+\subsection{A witness by successive exterior bodies}
+Add a zero mass on the right of an ordered configuration. Its position $z$
+is the unique exterior zero of
+\[
+ F(z)=z-\sum_i m_i/(z-x_i)^2,
+\]
+and its added eigenvalue is $\ell=\sum_i m_i/(z-x_i)^3$.
+Indeed the equations for the old positions, divided by the corresponding
+masses, have derivative $I+2A$, invertible by positivity of $A$.
+The enlarged position equations have triangular derivative with new
+diagonal entry $1+2\ell$, hence continue to positive small mass.
+The matrix $A$ itself, in the original particle coordinates, is likewise
+block triangular at zero mass.
+
+Now let the last positive mass be $\epsilon$ and keep the earlier ones
+fixed. Omit this last mass from $F_\epsilon$ but use the actual perturbed
+positions. Then $F_\epsilon(x_{\rm last})=0$ exactly. For the next exterior
+test point $x_{\rm last}+\Delta$, the mean value theorem gives
+\[
+ \Delta^3 F_\epsilon'(\xi)=\epsilon,\qquad
+ x_{\rm last}<\xi<x_{\rm last}+\Delta.
+\]
+Hence $\Delta\to0$ since $F_\epsilon'\ge1$. As the last positive mass
+vanishes, its test value $\ell$ therefore gives the limiting next value
+$\ell+(1+2\ell)=1+3\ell$.
+
+Start with $m_1=1-\mu,m_2=\mu$ at separation one. The test point has
+distance $r$ from the second body, with
+\[
+ r+1-\mu=(1-\mu)/(1+r)^2+\mu/r^2.
+\]
+At $\mu\to0$, $r\to0$ and division after subtraction gives $\mu/r^3\to3$.
+At $\mu\to1$, $r\to1$. Thus the first test value
+$u=(1-\mu)/(1+r)^3+\mu/r^3$ takes every value in $(1,4)$.
+Sending $m_N,m_{N-1},\ldots,m_3$ to zero in that order gives the iterated
+limit of the nontrivial spectrum
+\[
+ \lambda_{j+1}=3^j(u+1/2)-1/2,\qquad 0\le j\le N-3 .
+\]
+This follows by repeated use of the triangular limit and the recursion
+for an exterior test point. Each successive limit keeps the remaining
+inner masses fixed. There is no simultaneous small-gap estimate involved.
+
+These limiting values are distinct. Choose a fixed $u\in(2,4)$, then
+choose sufficiently small positive masses successively in reverse order
+of the limits, beginning with $m_3$. This gives a positive mass vector
+with simple spectrum. The discriminant of the characteristic polynomial
+of $A$ is real analytic on the whole positive orthant and hence vanishes
+only on a set of empty interior. Its zero set is semialgebraic by real
+quantifier elimination, using the ordered position equations with positive
+gaps and the formula for $A$. It lies in a proper algebraic subset.
+Indeed in a finite polynomial sign description using nonzero polynomials,
+a point away from all their zeros has an open neighborhood of unchanged
+signs. This proves the mass assertions of Theorem~\ref{main}.
+
+\section{Explicit dependence on time}\label{sec:time}
+
+Let $\mathcal X$ be the center-of-mass distance cover of Theorem~\ref{main}.
+Use $\tau$ for physical time. The time domain need only contain a disc.
+For a related use of small time excursions in a different mechanical system,
+see Ercan \cite[Theorem~A and the discussion following it]{E}. Here we use
+zero time increments of two puncture loops, and then compare two periods.
+
+\begin{theorem}\label{thm:time}
+Under the mass hypotheses of Theorem~\ref{main}, for any nonempty connected
+open $D\subset\mathbb C$, every single-valued meromorphic
+function $F$ on $D\times\mathcal X$ satisfying
+$\partial_\tau F+\{F,H\}=0$ satisfies
+\[
+ \partial_\tau F=0,\qquad
+ dF\wedge dH\wedge\bigwedge_{a<b}dL_{ab}=0 .
+\]
+In the full frame the corresponding differential dependence is on the
+classical integrals, including the initial center of mass and total momentum.
+\end{theorem}
+
+\begin{proof}
+\emph{The extended section.}
+Adjoin a canonical pair $(\tau,I)$ and restrict $H+I$ to level zero.
+The flow then has $\dot\tau=1$, and $I=-H$. On the same apoapsis section
+use $(b,H,\tau,y)$ with $b=(n_0,\varpi)$ as before. The two-form is
+\[
+ \Omega_{T^*S^{d-1}}+dH\wedge d\tau+\Omega_y .
+\]
+Indeed $d\tau\wedge dI=dH\wedge d\tau$, and the radial term in the
+canonical one-form vanishes on the section even with $H$ variable.
+We use $\iota_{X_F}\Omega=dF$. For a loop of the reference Kepler motion
+the transport on this section is symplectic and has the form
+\begin{equation}\label{eq:timeg}
+ (b,H,\tau,y)\longmapsto
+ (b+O(y^2),H,\tau+\Delta+O(y^2),M(b,H)y+O(y^2)).
+\end{equation}
+The relative equations do not depend on $\tau$. The normal variation
+has zero Kepler component at fixed flight time and the terminal section
+condition therefore requires no first-order time correction.
+The terms added to $\tau$, like all the other outputs, are independent
+of the starting time. On the family $h=H/K$, $c=|\varpi|/K$, the real
+period has $\Delta=P(H)=2\pi(-2h)^{-3/2}$ by Kepler's law.
+
+\emph{Enough paths with $\Delta=0$.}
+Write $z=\exp(if)$ and $q=1+e(z+z^{-1})/2$. On the elliptic family,
+\[
+ d\tau=\frac{c^3}{i z q^2}\,dz .
+\]
+This differential is regular at zero and infinity. Based loops around
+either of these punctures have zero increment, as do all their conjugates.
+The status of such a loop as a zero-increment loop persists on the family.
+The four monodromies are unipotent by Section~\ref{sec:simple}.
+Here is an algebraic way to retain rank while discarding nonzero increments.
+Let $\mathfrak a$ be the Lie algebra generated by the four logarithms and
+$\mathfrak n$ the linear span of all monodromy conjugates of the two
+logarithms at zero and infinity. The span is an ideal of $\mathfrak a$.
+Indeed conjugation preserves $\mathfrak a$, and invariance of the span
+under a unipotent conjugation gives invariance under its finite logarithm,
+which is the adjoint bracket by the corresponding logarithm.
+On $\mathfrak a/\mathfrak n$ the two zero-increment generators act
+trivially by conjugation. The remaining two conjugations are inverses
+by the sphere relation, so their logarithms as operators are negatives
+of one another. The sum of the remaining two Lie generators is therefore
+central in the quotient. These generators commute there and
+\[
+ [\mathfrak a,\mathfrak a]\subseteq\mathfrak n .
+\]
+By \eqref{eq:simple-algebra} the Lie algebra $\mathfrak a$ is a direct
+sum of copies of $\mathfrak{sl}_2$, each equal to its derived algebra.
+Hence $\mathfrak a=[\mathfrak a,\mathfrak a]\subseteq\mathfrak n$, that is,
+$\mathfrak n=\mathfrak a$, and no rank is lost by discarding the loops with
+nonzero increment. Thus at a suitable eccentricity the evaluation of $\mathfrak n$ has
+full rank at generic $y$. Choose the eccentricity also so that some
+characteristic coefficient of $T$ has nonzero derivative in $e$.
+
+Choose finitely many of the conjugate loops witnessing this rank.
+Only those paths and one real period need to be followed by the actual
+flow. The preceding algebra concerned linear monodromy, without any
+restriction on intermediate times. Under Kepler scaling
+$(Q,V)\mapsto(\rho Q,\rho^{-1/2}V)$, $\rho>0$, the anomalies and
+eccentricity stay fixed, the normal systems are conjugate by scaling,
+and every time excursion is multiplied by $\rho^{3/2}$.
+Choose a disc of radius $r$ in $D$. We can make the absolute excursion
+along each chosen path, including the conjugating pieces, less than $r/20$.
+This persists on a neighborhood of the scaled parameters, uniformly
+around the real circle of periapsis directions by rotation. Starting
+times in the concentric half-disc thus allow the required transports on
+nearby states. Invariance of the meromorphic germ follows from the
+transport equation in local flow boxes along each path.
+
+\emph{Two invariant coefficients.}
+We may assume that $F$ is not identically zero.
+On the section expand $F(b,H,\tau,ty)$ as a Laurent series in an auxiliary
+scalar $t$ over the field of rational functions of $y$ with coefficients
+meromorphic in the base variables $(b,H,\tau)$. This is division of the
+Taylor series of a local numerator and denominator. It is injective on
+meromorphic germs, and the coefficient of $t^j$ is homogeneous of degree
+$j$ in $y$. The section restriction is legitimate even with indeterminacy
+on the Kepler family. In a flow box the integral is independent of flow
+time as a meromorphic function, as seen by restricting a local quotient to
+a generic constant flow-time slice and continuing the resulting equality.
+
+For each chosen zero-increment path the base map on $y=0$ is the
+identity. Its normal matrix is unipotent. Invariance under
+that matrix gives invariance under all its powers by algebra alone.
+No iteration of physical paths is required. The invariance of a rational function
+under a unipotent $M$ extends from $M^j$, $j$ integral, to
+$\exp(u\log M)$ for arbitrary $u\in\mathbb C$, by clearing denominators
+and using polynomial dependence on $u$. Consequently a rational invariant
+of the chosen matrices has zero differential at generic $y$, by the full
+evaluation rank of their logarithms, and is constant.
+By \eqref{eq:timeg} the lowest nonzero homogeneous term must be such an
+invariant, hence has degree zero. Call it $F_0$. Since the base displacements
+for the chosen loops start at degree two, any degree-one term is invariant
+and must vanish.
+The quadratic difference for each such path is
+\begin{equation}\label{eq:tdiff}
+ F_2(b,H,\tau,y)-F_2(b,H,\tau,My)
+ =d_{b,\tau}F_0(b,H,\tau)\,g_2(b,H,y),
+\end{equation}
+where $g_2$ collects the quadratic displacements of $b$ and $\tau$.
+There is no $H$ displacement. It follows that $F_2$ is polynomial in $y$. In fact its polar divisor
+is invariant, since subtraction of a polynomial cannot change finite
+pole orders. A reduced denominator transforms by scalars under the
+chosen matrices. Their induced actions on polynomials of bounded degree
+are unipotent, so each scalar is one and the denominator is constant.
+This argument works for generic basepoints. One can recover the polynomial
+coefficients by interpolation on fixed generic vectors, giving meromorphic
+functions of the base. The coefficients on overlapping base patches agree
+by uniqueness of the expansion in fixed inertial normal coordinates.
+
+The real period gives $F_0(b,H,\tau+P)=F_0(b,H,\tau)$. Compare
+\eqref{eq:tdiff} at $\tau+P$ and $\tau$ on a smaller disc. The right
+sides agree because $P$ depends only on $H$ and $g_2$ is independent of
+$\tau$. The difference of the quadratic terms is consequently a
+homogeneous invariant of degree two under all the chosen normal matrices.
+It vanishes. In the product symplectic coordinates
+the Hamiltonian field of $F$ on the section has base term
+$X_{F_0}+O(y^2)$ and normal term $B y+O(y^2)$, where $B$ comes from
+the quadratic form $F_2$. These are expansions by homogeneous degree
+with rational higher terms. In particular the normal linear term $B y$ in the Hamiltonian
+field of the section integral satisfies $B(b,H,\tau+P)=B(b,H,\tau)$.
+
+\emph{Eliminating the two angles.}
+Intertwine that field with \eqref{eq:timeg} for the real period. The normal
+term of degree one gives
+\[
+ (dT)(X_{F_0})+TB(b,H,\tau)=B(b,H,\tau+P)T.
+\]
+The derivative here includes the $H$ direction. By periodicity the
+derivative is a commutator. The spectrum depends only on $e$, by the
+anomaly equations and conjugacy under a change of frame. Hence
+$d(e^2)(X_{F_0})=0$. Write $\partial_\theta=X_{|\varpi|}$ on the base,
+advancing the oriented pair with unit speed. Since
+$dH(X_{F_0})=\partial_\tau F_0$ and $K\,dc(X_{F_0})=-\partial_\theta F_0$,
+differentiating $1+2hc^2$ gives
+\[
+ c\,\partial_\tau F_0-2h\,\partial_\theta F_0=0.
+\]
+Following one full angle circuit while shifting time at rate $-c/(2h)$
+shows that $F_0$ has a second local time period $Q_*=-\pi c/h$.
+Indeed the lifted path returns to the same oriented data and distance
+sheet, and the meromorphic identities continue around the circle even
+if a polar locus is encountered. Here
+\[
+ 0<Q_*/P=c\sqrt{-2h}=\sqrt{1-e^2}<1
+\]
+on the real patch, so the entire circuit fits inside the available time
+disc for starting times in its concentric quarter-disc.
+
+For dense real parameters this ratio is irrational. Integer combinations
+of $P,Q_*$ then give arbitrarily small nonzero periods, with all
+intermediate displacements bounded by $P$. For example, successively
+add $Q_*$ modulo $P$, subtracting $P$ before the addition whenever
+necessary. The partial sums stay in $[-P,P]$. Each finite word of
+these shifts gives an identity of meromorphic germs on a common smaller time
+disc, and only then do we specialize at regular endpoints. At regular points
+these identities imply $\partial_\tau F_0=0$ by differentiation along a sequence
+of displacements tending to zero. One may work in a product chart where
+$F_0$ is holomorphic at the starting points, and specialize the identities
+there, since the small final displacements also end in that chart.
+Density and uniqueness on a totally real open patch give the identity
+meromorphically. Now $\partial_\theta F_0=0$ too.
+
+The local flow of $|\varpi|$ moves $(n_0,\varpi/|\varpi|)$ around its oriented
+plane with unit speed. Its orbits are locally the fibers of
+$n_0\wedge\varpi$, since the nonzero bivector gives the oriented plane
+and covector length, leaving one angle. The bivector map has rank one
+for $d=2$ and three for $d=3$, also seen from the length and the plane normal
+in space. This description persists locally by complexification.
+Hence $F_0$ locally factors through $H,n_0\wedge\varpi$ at regular points.
+On the section $L=n_0\wedge\varpi+\sum_j u_j\wedge\dot u_j$, using the
+unit mass coordinates for the normal modes.
+Subtract from $F$ this function of $H,L$ near such a point. The subtraction preserves the return identities because $H,L$ are conserved along every path and have the same values at every return. The finite list of zero-increment
+paths excludes any surviving term of positive degree. Thus on an open
+flow box the integral depends only on $H,L$. Both differential identities
+extend by connectedness.
+
+\emph{Restoring the free center.}
+Write $m=\sum m_i$, $\mathcal P=\sum m_i v_i$ and
+$\mathcal C=m^{-1}\sum m_i q_i-\tau\mathcal P/m$ in full coordinates.
+Pass to relative coordinates by subtracting $\mathcal C+\tau\mathcal P/m$ from
+each position and $\mathcal P/m$ from each velocity. This is an analytic
+product decomposition, leaving all distances unchanged. The transport
+equation acts only on time and relative variables. The proof just given
+allows $\mathcal C,\mathcal P$ as passive meromorphic parameters throughout,
+or one can restrict to generic slices. Thus the full integral is locally
+a function of $\mathcal C,\mathcal P,H,L$ at regular points, with $H,L$ relative.
+Replacing them by $H+(\mathcal P\cdot\mathcal P)/(2m)$ and
+$L+\mathcal C\wedge\mathcal P$ gives the full classical integrals and preserves
+the differential dependence.
+\end{proof}
+
+\section{Global dependence}\label{sec:descent}
+
+The differential conclusion also determines the field of first integrals.
+Compare the connected-quadric argument following Theorem~A and the proof of
+Corollary~1.1 in Ercan \cite{E}. That proof fixes the rotational velocity before
+taking the energy quadric in the orthogonal complement. Maciejewski, Przybylska
+and Combot \cite[Proposition~2.7]{MPC} give a related algebraic treatment of the
+simultaneous levels of energy and angular momentum in the plane. Our proof uses a
+connected open part of each fiber, in the plane and in space, and constructs a
+polynomial section for rational integrals.
+
+\begin{theorem}\label{thm:descent}
+Under the hypotheses of Theorem~\ref{thm:time} the integrals in the
+center-of-mass frame are precisely the pullbacks of meromorphic
+functions on $\mathbb C^{1+\binom d2}$ by $(H,L)$. Holomorphic integrals
+correspond to entire functions and rational integrals to rational functions.
+In the full frame the same statements hold after adding to the base the $2d$
+independent coordinates of $\mathcal C=(\sum_i m_i q_i-\tau\mathcal P)/\sum_i m_i$ and
+$\mathcal P=\sum_i m_i v_i$ and using full energy and angular
+momentum.
+\end{theorem}
+
+\begin{proof}
+For a centered position $q$ define
+\[
+ B_q v=\sum_i m_i q_i\wedge v_i
+\]
+on the space of centered velocities with the nondegenerate bilinear
+mass form $\langle u,v\rangle_m=\sum_i m_i u_i\cdot v_i$.
+Take the transpose $B_q^*$ for this form and the coordinate dot product
+on bivectors. Restrict positions to $\det(B_q B_q^*)\ne0$.
+This is a nonempty connected open set on the position cover.
+Indeed at a real noncollinear configuration $B_q^*$ is injective:
+a skew matrix killing all the $q_i$ vanishes for $d=2,3$.
+The position cover is connected as shown in Section~\ref{sec:phase}, and removal
+of a proper complex analytic subset preserves connectedness.
+
+For any prescribed angular momentum $\ell$, write
+\[
+ v=v_\ell(q)+w,\qquad
+ v_\ell(q)=B_q^*(B_q B_q^*)^{-1}\ell,\qquad
+ w\in W_q=\ker B_q.
+\]
+The decomposition is orthogonal, $W_q$ is nondegenerate and its dimension
+$d(N-1)-\binom d2$ is at least three. For prescribed energy $E$ the
+remaining equation is
+\[
+  \tfrac12\langle w,w\rangle_m= E-H(q,v_\ell(q)).
+\]
+Keep only $w\ne0$. Each such punctured level is nonempty, smooth and
+connected over $\mathbb C$, even when the right side vanishes.
+Indeed the defining quadratic is irreducible since its top part has rank
+at least three, and deleting the origin removes the only possible singular
+point. The projection of this fixed-$(E,\ell)$ locus onto the chosen
+positions is a surjective submersion by the nonzero differential in $w$.
+Thus its total space is connected: a separation would project to a
+separation by openness and connectedness of each fiber.
+The same argument shows that on this open part the map $(H,L)$ to the
+whole base is a surjective submersion with connected fibers. Taking the
+product with the connected time domain preserves this assertion.
+
+By Theorem~\ref{thm:time} all vertical derivatives of $F$ vanish as
+meromorphic functions. In submersion charts this gives a meromorphic
+base germ, for example by writing a local quotient and evaluating at a
+constant fiber coordinate where the denominator is not identically zero,
+then using the identity theorem. The germs agree along each fiber by
+connectedness, so they give one meromorphic function on the entire base.
+Equality extends to the original domain. Local sections give the entire
+assertion for holomorphic $F$.
+
+For rational $F$ fix time and a position through a point of this open
+part where a rational representative has nonzero denominator. Write $w_0$
+for the residual velocity there. Choose an isotropic $u\in W_q$ with
+$\langle w_0,u\rangle_m=1$, possible since the null vectors span $W_q$.
+A polynomial section through this point is given by
+\[
+ w=w_0+
+ \left(E-H(q,v_\ell(q))-\tfrac12\langle w_0,w_0\rangle_m\right)u .
+\]
+Its pairing with $u$ remains one. Composing with that representative
+gives a rational function agreeing with the descended function on an
+open set. Finally $\mathcal C,\mathcal P$ are product coordinates, and replacing
+relative energy and angular momentum by their full counterparts is a
+polynomial change of the enlarged base with polynomial inverse.
+\end{proof}
+
+\enlargethispage{2\baselineskip}
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{B} H.~Bruns, \emph{\"Uber die Integrale des Vielk\"orper-Problems},
+Acta Math. \textbf{11} (1887), 25--96.
+\bibitem{C} T.~Combot, \emph{Integrability and non integrability of some
+$n$ body problems}, \href{https://arxiv.org/abs/1509.08233}{arXiv:1509.08233}, 2015.
+\bibitem{E} E.~Ercan, \emph{All meromorphic first integrals of the planar
+$n$-pendulum}, \href{https://hexagonmath.org/pdf/2612.08353v1}{Hexagon
+2612.08353v1}, 2026.
+\bibitem{J} E.~Julliard-Tosel, \emph{Bruns' theorem: the proof and some
+generalizations}, Celestial Mech. Dynam. Astronom. \textbf{76} (2000), 241--281.
+\bibitem{MPC} A.~J.~Maciejewski, M.~Przybylska and T.~Combot,
+\emph{Non-integrability of the $n$-body problem}, J. Eur. Math. Soc. (2025),
+published online,
+\href{https://doi.org/10.4171/JEMS/1717}{doi:10.4171/JEMS/1717}. Numbering
+follows the preprint \href{https://arxiv.org/abs/2502.01426v2}{arXiv:2502.01426v2}.
+\bibitem{MS} J.~J.~Morales-Ruiz and S.~Simon,
+\emph{On the meromorphic non-integrability of some $N$-body problems},
+Discrete Contin. Dyn. Syst. \textbf{24} (2009), 1225--1273,
+\href{https://doi.org/10.3934/dcds.2009.24.1225}{doi:10.3934/dcds.2009.24.1225}.
+Numbering follows the \href{https://www.maia.ub.es/dsg/2008/0801simon.pdf}{preprint}.
+\bibitem{Ts1} J.~Tschauner, \emph{Die Bewegung in der N\"ahe der Dreieckspunkte
+des elliptischen eingeschr\"ankten Dreik\"orperproblems}, Celestial Mech.
+\textbf{3} (1971), 189--196.
+\bibitem{Ts2} J.~Tschauner, \emph{Die Aufspaltung der Variationsgleichungen des
+elliptischen eingeschr\"ankten Dreik\"orperproblems}, Celestial Mech.
+\textbf{3} (1971), 395--402.
+\bibitem{T} A.~Tsygvintsev, \emph{On some exceptional cases in the
+integrability of the three-body problem},
+\href{https://arxiv.org/abs/math/0610951}{arXiv:math/0610951}, 2006.
+\bibitem{WZ} J.~Wang and Q.~Zhou, \emph{Precise analytic boundaries and positive
+symplectic paths in the stability diagrams of elliptic relative equilibria},
+\href{https://arxiv.org/abs/2611.21172v1}{arXiv:2611.21172v1}, 2026.
+\bibitem{ZL} Q.~Zhou and Y.~Long, \emph{The reduction on the linear stability of
+elliptic Euler--Moulton solutions of the $n$-body problem to those of $3$-body
+problems}, \href{https://arxiv.org/abs/1511.00070}{arXiv:1511.00070}, 2015.
+\end{thebibliography}
+
+\end{document}
