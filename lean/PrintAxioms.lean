@@ -1,0 +1,64 @@
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
+module
+
+import Solution
+import NBodyMeromorphic.Proofs.Witnesses
+import NBodyMeromorphic.Proofs.CollinearMinimizer
+import NBodyMeromorphic.Proofs.MassSpectrumLowN
+import NBodyMeromorphic.Proofs.MassSpectrumGeneric
+import NBodyMeromorphic.Proofs.PeriodVariation
+import NBodyMeromorphic.Proofs.AlternatingTensor
+import NBodyMeromorphic.Proofs.MonodromyLieAlgebra
+import NBodyMeromorphic.Proofs.TimeElimination
+import NBodyMeromorphic.Proofs.GlobalDescent
+
+#check @NBodyMeromorphic.theorem_1_masses_low_N
+#print axioms NBodyMeromorphic.theorem_1_masses_low_N
+#check @NBodyMeromorphic.theorem_1_masses_generic
+#print axioms NBodyMeromorphic.theorem_1_masses_generic
+#check @NBodyMeromorphic.theorem_1_main_centered
+#print axioms NBodyMeromorphic.theorem_1_main_centered
+#check @NBodyMeromorphic.theorem_1_main_full
+#print axioms NBodyMeromorphic.theorem_1_main_full
+#check @NBodyMeromorphic.theorem_2_time_centered
+#print axioms NBodyMeromorphic.theorem_2_time_centered
+#check @NBodyMeromorphic.theorem_2_time_full
+#print axioms NBodyMeromorphic.theorem_2_time_full
+#check @NBodyMeromorphic.theorem_3_descent_centered
+#print axioms NBodyMeromorphic.theorem_3_descent_centered
+#check @NBodyMeromorphic.theorem_3_descent_full
+#print axioms NBodyMeromorphic.theorem_3_descent_full
+#check @NBodyMeromorphic.collinearPotential_exists_unique_minimizer
+#print axioms NBodyMeromorphic.collinearPotential_exists_unique_minimizer
+#check @NBodyMeromorphic.collinearMinimizer_euler_lagrange
+#print axioms NBodyMeromorphic.collinearMinimizer_euler_lagrange
+#check @NBodyMeromorphic.collinearMatrix_nontrivial_eigenvalue_gt_one
+#print axioms NBodyMeromorphic.collinearMatrix_nontrivial_eigenvalue_gt_one
+#check @NBodyMeromorphic.exists_positive_mass_simple_spectrum
+#print axioms NBodyMeromorphic.exists_positive_mass_simple_spectrum
+#check @NBodyMeromorphic.kappaReal_pos
+#print axioms NBodyMeromorphic.kappaReal_pos
+#check @NBodyMeromorphic.planar_laurent_recurrence_zero
+#print axioms NBodyMeromorphic.planar_laurent_recurrence_zero
+#check @NBodyMeromorphic.vertical_laurent_recurrence_zero
+#print axioms NBodyMeromorphic.vertical_laurent_recurrence_zero
+#check @NBodyMeromorphic.apoapsisC_properties
+#print axioms NBodyMeromorphic.apoapsisC_properties
+#check @NBodyMeromorphic.two_nilpotents_generate_sl2
+#print axioms NBodyMeromorphic.two_nilpotents_generate_sl2
+#check @NBodyMeromorphic.subdirect_simple_lie_eq_top_or_linked
+#print axioms NBodyMeromorphic.subdirect_simple_lie_eq_top_or_linked
+#check @NBodyMeromorphic.same_lambda_frequency_separation
+#print axioms NBodyMeromorphic.same_lambda_frequency_separation
+#check @NBodyMeromorphic.zero_increment_ideal_eq_top
+#print axioms NBodyMeromorphic.zero_increment_ideal_eq_top
+#check @NBodyMeromorphic.two_period_bounded_partial_sums
+#print axioms NBodyMeromorphic.two_period_bounded_partial_sums
+#check @NBodyMeromorphic.nondegPosSet_nonempty
+#print axioms NBodyMeromorphic.nondegPosSet_nonempty
+#check @NBodyMeromorphic.puncturedQuadricFiber_nonempty_and_connected
+#print axioms NBodyMeromorphic.puncturedQuadricFiber_nonempty_and_connected
+#check @NBodyMeromorphic.exists_isotropic_dual_in_ker
+#print axioms NBodyMeromorphic.exists_isotropic_dual_in_ker
+#check @NBodyMeromorphic.full_frame_polynomial_base_change
+#print axioms NBodyMeromorphic.full_frame_polynomial_base_change

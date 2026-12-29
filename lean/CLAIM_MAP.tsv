@@ -1,0 +1,9 @@
+paper_ref	lean_declaration	lean_file	external_hypotheses	status
+Theorem 1.1 (masses, N = 3, 4, 5)	NBodyMeromorphic.theorem_1_masses_low_N	NBodyMeromorphic/Paper/Statements.lean	none	proved
+Theorem 1.1 (masses, generic N >= 3)	NBodyMeromorphic.theorem_1_masses_generic	NBodyMeromorphic/Paper/Statements.lean	TarskiSeidenbergQE (cited literature)	conditional (cited literature only)
+Theorem 1.1 (centered frame)	NBodyMeromorphic.theorem_1_main_centered	NBodyMeromorphic/Paper/Statements.lean	AnalyticODEAndMonodromyBridge, SubmersionDescentBridge (assumed paper steps + analytic inputs)	conditional (assumed paper steps + analytic inputs)
+Theorem 1.1 (full frame)	NBodyMeromorphic.theorem_1_main_full	NBodyMeromorphic/Paper/Statements.lean	AnalyticODEAndMonodromyBridge, SubmersionDescentBridge (assumed paper steps + analytic inputs)	conditional (assumed paper steps + analytic inputs)
+Theorem 7.1 (centered frame)	NBodyMeromorphic.theorem_2_time_centered	NBodyMeromorphic/Paper/Statements.lean	AnalyticODEAndMonodromyBridge (assumed paper steps + analytic inputs)	conditional (assumed paper steps + analytic inputs)
+Theorem 7.1 (full frame)	NBodyMeromorphic.theorem_2_time_full	NBodyMeromorphic/Paper/Statements.lean	AnalyticODEAndMonodromyBridge (assumed paper steps + analytic inputs)	conditional (assumed paper steps + analytic inputs)
+Theorem 8.1 (centered frame, forward direction)	NBodyMeromorphic.theorem_3_descent_centered	NBodyMeromorphic/Paper/Statements.lean	SubmersionDescentBridge (assumed paper steps + analytic inputs)	conditional (assumed paper steps + analytic inputs)
+Theorem 8.1 (full frame, forward direction)	NBodyMeromorphic.theorem_3_descent_full	NBodyMeromorphic/Paper/Statements.lean	SubmersionDescentBridge (assumed paper steps + analytic inputs)	conditional (assumed paper steps + analytic inputs)

@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "NBodyMeromorphic.theorem_1_masses_low_N",
+    "NBodyMeromorphic.theorem_1_masses_generic",
+    "NBodyMeromorphic.theorem_1_main_centered",
+    "NBodyMeromorphic.theorem_1_main_full",
+    "NBodyMeromorphic.theorem_2_time_centered",
+    "NBodyMeromorphic.theorem_2_time_full",
+    "NBodyMeromorphic.theorem_3_descent_centered",
+    "NBodyMeromorphic.theorem_3_descent_full"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
